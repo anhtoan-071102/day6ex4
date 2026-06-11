@@ -1,0 +1,27 @@
+modules:
+  # webtrigger module: exposes a public HTTPS URL that external systems (like GitHub) can POST to.
+  # response type: dynamic means the handler function controls the full HTTP response (status, headers, body).
+  webtrigger:
+    - key: github-webhook-trigger
+      function: webhook-handler
+      urlFormat: v2
+      response:
+        type: dynamic
+
+  function:
+    - key: webhook-handler
+      handler: index.handler
+
+permissions:
+  scopes:
+    # write:jira-work is required to add comments to Jira issues via the REST API.
+    - write:jira-work
+    # read:jira-work is included for any future reads (e.g. verifying issue exists).
+    - read:jira-work
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/442aee5a-9f28-4815-b456-48675bdb4471

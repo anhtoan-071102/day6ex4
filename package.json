@@ -1,0 +1,10 @@
+{
+  "name": "ex64-github-webhook",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@forge/api": "^4.0.0"
+  }
+}
